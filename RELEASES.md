@@ -1,10 +1,10 @@
 # Pixault.Mcp — Release Notes
 
 ## 1.4.1 — 2026-09-09
-- Consumes Pixault.Client 1.6.1, which fixes a NullReferenceException thrown out of
+- Consumes Pixault.Client 1.6.1. That release fixes a NullReferenceException thrown out of
   PixaultUrlBuilder.Build() when an image id is null. A record with no image is an ordinary
-  state, not a bug, and until 1.6.1 any such row crashed URL construction -- one took all 309
-  barber.shop profile pages down on 2026-08-09. No API change in Pixault.Mcp itself.
+  state rather than a bug. Until 1.6.1 any such row crashed URL construction -- one of them
+  took all 309 barber.shop profile pages down on 2026-08-09. No API change in Pixault.Mcp itself.
 
 ## 1.4.0 — 2026-08-06
 - New organizational tools: `MoveImage` (re-file into a folder, metadata-only), `RenameImage` (display-name only), `TagImage` (append/replace keyword tags), `ListTags` (distinct project tag vocabulary with counts).
