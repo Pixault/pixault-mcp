@@ -1,9 +1,9 @@
 # Pixault.Mcp — Release Notes
 
 ## 1.4.1 — 2026-09-09
-- Consumes Pixault.Client **1.6.1**, which fixes a `NullReferenceException` thrown out of
-  `PixaultUrlBuilder.Build()` when an image id is null. A record with no image is an ordinary
-  state, not a bug, and until 1.6.1 any such row crashed URL construction — one took all 309
+- Consumes Pixault.Client 1.6.1, which fixes a NullReferenceException thrown out of
+  PixaultUrlBuilder.Build() when an image id is null. A record with no image is an ordinary
+  state, not a bug, and until 1.6.1 any such row crashed URL construction -- one took all 309
   barber.shop profile pages down on 2026-08-09. No API change in Pixault.Mcp itself.
 
 ## 1.4.0 — 2026-08-06
