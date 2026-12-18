@@ -71,6 +71,7 @@ Built-in marketplace plugins and their URL prefixes include:
 | Smart crop | `smart_crop` | `smart_crop` |
 | Image filter | `filter` | `filter_sepia` |
 | Watermark template | `wt` | `wt_{template}` |
+| Creative text | `creative` | `creative_Summer+Sale` |
 | Draw | `draw` | `draw_{spec}` |
 
 Anything in the transform segment that is not a known built-in parameter (`w_`, `h_`, `fit_`, `q_`, `blur_`, `wm_`, `t_`, …) is routed to the plugin system by its prefix.
@@ -78,6 +79,11 @@ Anything in the transform segment that is not a known built-in parameter (`w_`, 
 ## Enforcing plugins with named transforms
 
 Named transforms can carry default plugin invocations and lock them so client URLs can't disable them. Set `plugins` (a map of plugin name → parameters) and `lockedPlugins` on a transform — see [Named Transforms](api-transforms.md).
+
+The `creative` plugin renders ImageSharp-powered text. A simple URL supplies
+`creative_{text}` (spaces as `+`); production templates use named-transform
+parameters `text`, `subtext`, `position`, `color`, `background`, `outline`,
+`font`, `style`, `size`, `padding`, and `wrap`.
 
 ## Billing
 

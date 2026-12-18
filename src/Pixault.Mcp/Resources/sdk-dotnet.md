@@ -278,9 +278,24 @@ var src = images.VideoUrl("myapp", "vid_01JKXYZ", "video/mp4");
 // → https://img.pixault.io/myapp/vid_01JKXYZ/video.mp4
 ```
 
-## Signed (Protected) Originals
+## Signed, Expiring Delivery URLs
 
-When a project has an HMAC secret configured, requests for `original.{format}` require `sig` and `exp` query parameters; the signature is computed over the delivery path `/{project}/{imageId}/original.{format}`. Set `options.HmacSecret` so the SDK can sign these original-download URLs. Transformed delivery URLs are public and CDN-cached (`Cache-Control: public, max-age=2592000, immutable`, 30 days).
+Configure `PixaultOptions.HmacSecret` in trusted server-side code, then use `.Sign(...)`
+for originals, transformed images, public-ID URLs, and responsive markup:
+
+```csharp
+var url = images.For("myapp", "photo")
+    .Width(800)
+    .Format("webp")
+    .Sign(TimeSpan.FromMinutes(15))
+    .Build();
+
+var video = images.VideoUrl(
+    "myapp", "vid_01JKXYZ", "video/mp4", TimeSpan.FromMinutes(15));
+```
+
+Never expose the signing secret to browser or mobile code. Signed responses use
+`Cache-Control: private, no-store`.
 
 ## Error Handling
 

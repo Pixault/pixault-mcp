@@ -126,10 +126,11 @@ The .NET SDK's URL builder also produces responsive markup directly via `.ToImgT
 
 ## Signed URLs
 
-For original file downloads, Pixault supports HMAC-SHA256 signed URLs:
+Pixault supports HMAC-SHA256 signed URLs for originals, transformed images,
+public-ID URLs, and video delivery:
 
 ```
-https://img.pixault.io/myapp/img_01JK/original.jpg?sig=abc123def&exp=1709312400
+https://img.pixault.io/myapp/w_800/photo.webp?exp=1709312400&sig=abc123def
 ```
 
 | Parameter | Description |
@@ -137,7 +138,10 @@ https://img.pixault.io/myapp/img_01JK/original.jpg?sig=abc123def&exp=1709312400
 | `sig` | HMAC-SHA256 signature |
 | `exp` | Unix timestamp expiration |
 
-The signature is computed over the request path `/{project}/{imageId}/original.{format}` using your account's HMAC secret. The `sig` and `exp` query parameters are then appended and validated server-side; `exp` is a separate query parameter, not part of the signed path string.
+The signature is the lowercase HMAC-SHA256 hex digest of
+`{absolute-path}:{unix-expiration}`. Original downloads are protected whenever an
+HMAC secret is configured. Projects can require signing for every delivery route.
+Signed responses use `Cache-Control: private, no-store`.
 
 ## Response Headers
 
